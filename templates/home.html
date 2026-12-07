@@ -1,0 +1,40 @@
+{% macro t(fr, arabic) %}{{ arabic if ar else fr }}{% endmacro %}
+<!doctype html>
+<html lang="{{lang}}" dir="{{'rtl' if ar else 'ltr'}}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ t('Les Cahiers du Droit','دفاتر القانون') }}</title>
+  <link rel="stylesheet" href="/static/site.css">
+</head>
+<body id="top">
+<div class="masthead"><header class="wrap">
+  <a class="brand" href="/{{lang}}/"><i aria-hidden="true">§</i>{{ t('Les Cahiers du Droit','دفاتر القانون') }}</a>
+  <nav class="desktop-nav"><a href="#library">{{ t('Bibliothèque','المكتبة') }}</a><a href="#news">{{ t('Annonces','الإعلانات') }}</a></nav>
+  <div class="tools"><a class="language" href="/{{'fr' if ar else 'ar'}}/?category={{category|urlencode}}" lang="{{'fr' if ar else 'ar'}}">{{ t('العربية','Français') }} <span aria-hidden="true">↗</span></a>
+  <details><summary>{{ t('Menu','القائمة') }}</summary><nav><a href="#library">{{ t('Bibliothèque','المكتبة') }}</a><a href="#news">{{ t('Annonces','الإعلانات') }}</a></nav></details></div>
+</header></div>
+<main>
+<section class="gallery"><div class="hero wrap">
+  <div class="intro">
+    <p class="eyebrow"><span class="rule"></span>{{ t('Enseignement universitaire','التعليم الجامعي') }}</p>
+    <h1>{% if name %}{{ name }}{% else %}{{ t('Les Cahiers','دفاتر') }}<br><em>{{ t('du Droit.','القانون') }}</em>{% endif %}</h1>
+    <p class="lead">{{ t('Cours, travaux dirigés et ressources pour étudier le droit à l’université.','محاضرات وأعمال موجهة ومراجع لدراسة القانون في الجامعة.') }}</p>
+    <div class="hero-actions"><a class="button" href="#library">{{ t('Explorer la bibliothèque','تصفح المكتبة') }} <span>↓</span></a><a href="#news">{{ t("Voir les annonces","عرض الإعلانات") }} ↗</a></div>
+  </div>
+  <div class="still-life" aria-hidden="true" dir="ltr"><div class="stack">
+    <div class="book back"><div class="cover"><span>ÉTUDES</span><strong>DROIT<br>PUBLIC</strong><i>§</i></div></div>
+    <div class="book front"><div class="cover"><span>CAHIERS UNIVERSITAIRES</span><strong>Études<br><em>de droit</em></strong><div class="engraving"><canvas width="680" height="480"></canvas></div><small>SCIENCES JURIDIQUES</small></div></div>
+  </div></div>
+</div></section>
+{% if bio %}<section class="wrap biography"><h2>{{ t('Le professeur','الأستاذ') }}</h2><p>{{bio}}</p></section>{% endif %}
+<section id="library" class="catalog"><div class="wrap">
+<h2>{{ t('La bibliothèque','المكتبة') }}<span class="dot">.</span></h2>
+<nav class="categories" aria-label="{{ t('Catégories','الفئات') }}">
+{% for c in categories %}<a href="?category={{c.id|urlencode}}#resources" class="collection {{'selected' if category==c.id}}" data-kind="{{ c.id }}" {% if category==c.id %}aria-current="true"{% endif %}><span class="folio" aria-hidden="true"><span class="sheet"></span><span class="category-icon">{{ {'cours':'§','td':'✎','exam':'✓'}.get(c.id,'¶') }}</span></span><strong>{{ c[lang] }}</strong><span aria-hidden="true">↗</span></a>{% endfor %}
+</nav>
+<div id="resources" class="heading"><h3>{{ t('Documents publiés','الوثائق المنشورة') }}</h3>{% if category %}<a href="?category=#resources">{{ t('Tout afficher','عرض الكل') }}</a>{% endif %}</div>
+{% for i in items %}<a class="row" href="/files/{{i.id}}"><strong>{{i[lang]}}</strong><span>PDF ↓</span></a>{% else %}<p class="empty">{{ t('Aucun document publié pour le moment.','لا توجد وثائق منشورة بعد.') }}</p>{% endfor %}
+</div></section>
+<section class="wrap news" id="news"><h2>{{ t('Annonces','الإعلانات') }}<span class="dot">.</span></h2>{% for n in news %}<article>{{n[lang]}}</article>{% else %}<p class="empty">{{ t('Aucune annonce pour le moment.','لا توجد إعلانات حالياً.') }}</p>{% endfor %}</section>
+</main><footer><div class="wrap"><a href="/{{lang}}/">{{ t('Les Cahiers du Droit','دفاتر القانون') }}</a><a href="#top">{{ t('Haut de page','أعلى الصفحة') }} ↑</a></div></footer>
+<script src="/static/plate.js"></script></body></html>
